@@ -1,11 +1,12 @@
 # Agent Code Repository CLAUDE.md
 
-OpenClaw Agent 业务代码仓库。包含 main/trade/debate/dev 四个 agent 的业务代码。
+Wuhoo Agent 业务代码仓库。与 Agent 网关选型无关，可独立迭代。
+包含 main/trade/debate/dev 四个 agent 的业务代码。
 
 ## 仓库结构
 
 ```
-~/agents-openclaw/
+~/wuhoo-agents/
 ├── main/     # 主 Agent — 日常助手、信息检索、任务路由
 ├── trade/    # 交易 Agent — 量化交易、市场分析、风险管理
 ├── debate/   # 辩论 Agent — 多 agent 辩论分析股票
@@ -37,9 +38,9 @@ OpenClaw Agent 业务代码仓库。包含 main/trade/debate/dev 四个 agent �
 ## 软链接
 
 ```
-~/.openclaw/workspace/agents/ → ~/agents-openclaw/
+~/.openclaw/workspace/agents/ → ~/wuhoo-agents/
 ```
 
 ## Skills 依赖
 
-Skills 通过独立仓库 `~/skills-openclaw/` 提供。
+Skills 通过 `~/wuhoo-skills/` 提供。
