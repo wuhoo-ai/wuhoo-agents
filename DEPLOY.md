@@ -22,16 +22,17 @@ wuhoo-agents/
 │   └── memory/
 ├── trade/       # trade-agent — 量化交易
 │   ├── SOUL.md, AGENTS.md, TOOLS.md, USER.md
-│   ├── workflow_b_deep_analysis.py
-│   ├── workflow_c_multi_market.py
-│   ├── workflow_d_trade_diagnose.py
+│   ├── workflow_c_multi_market.py    # 交易流程编排
+│   ├── workflow_c_hk_trade.py
+│   ├── workflow_c_cn_analysis.py
 │   ├── risk_manager.py
 │   ├── portfolio_metrics.py
 │   ├── audit_module.py
 │   └── venv-futu/
-├── debate/      # debate-agent — 多空辩论
+├── debate/      # debate-agent — 多空辩论 + 独立诊断
 │   ├── SOUL.md, AGENTS.md, TOOLS.md, USER.md
 │   ├── run_debate.py
+│   ├── workflow_diagnose.py          # 独立持仓诊断
 │   ├── agents/
 │   ├── adapters/
 │   ├── protocols/
@@ -49,14 +50,34 @@ wuhoo-agents/
 |-------|-------|------|------|
 | main | jina_search | ✅ | 信息检索 |
 | main | wuhoo-news-rss | ✅ | RSS 资讯引擎 |
-| main | stock-pick | ✅ | A 股因子选股 |
+| main | wuhoo-stock-pick | ✅ | 多市场因子选股 |
 | trade | futu-api | ✅ | 富途 OpenAPI |
-| trade | wuhoo-stock-deep-analysis | ✅ | Workflow B |
-| trade | wuhoo-stock-autopick-trade | ✅ | Workflow C |
-| trade | wuhoo-trade-diagnose | ✅ | Workflow D |
+| trade | wuhoo-stock-deep-analysis | ✅ | Workflow B（被 workflow_c 调用） |
+| trade | wuhoo-stock-trade | ✅ | Workflow C |
 | trade | wuhoo-news-rss | ✅ | 资讯 |
 | debate | wuhoo-news-rss | ✅ | RSS 资讯 |
+| debate | wuhoo-trade-diagnose | ✅ | Workflow D（独立触发） |
 | dev | (无外部 skill 依赖) | - | 使用内置工具 |
+
+## Skill 代码分布
+
+能力代码在 skill 层，流程编排代码在 agent 层：
+
+```
+wuhoo-skills/                          wuhoo-agents/
+├── wuhoo-stock-pick/                  ├── trade/
+│   └── stock_pick.py                  │   ├── workflow_c_multi_market.py
+├── wuhoo-stock-deep-analysis/         │   ├── workflow_c_hk_trade.py
+│   ├── deep_analysis.py               │   ├── workflow_c_cn_analysis.py
+│   ├── strategy_report.py             │   ├── risk_manager.py
+│   └── b_audit.py                     │   └── audit_module.py
+├── wuhoo-trade-diagnose/              ├── debate/
+│   └── diagnose.py                    │   ├── run_debate.py
+├── wuhoo-stock-trade/                 │   └── workflow_diagnose.py
+│   └── SKILL.md (描述层)              └── dev/
+└── wuhoo-news-rss/
+    └── src/fetcher.py
+```
 
 ## Skills 加载
 

@@ -12,9 +12,9 @@
 |-------|------|
 | futu-api | 富途 OpenAPI (57 脚本) |
 | wuhoo-stock-deep-analysis | Workflow B 单股深度分析 |
-| wuhoo-stock-autopick-trade | Workflow C 多市场自动选股 |
+| wuhoo-stock-trade | Workflow C 多市场交易执行 |
 | wuhoo-trade-diagnose | Workflow D 持仓诊断 |
-| stock-pick | A 股因子选股 |
+| wuhoo-stock-pick | 多市场因子选股 |
 | wuhoo-news-rss | RSS 资讯引擎 |
 
 ## 数据源

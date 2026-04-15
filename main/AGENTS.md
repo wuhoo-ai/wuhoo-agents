@@ -30,7 +30,7 @@
 | jina_search | 信息检索（主力） |
 | web_fetch | 网页内容提取 |
 | wuhoo-news-rss | RSS 资讯引擎 |
-| stock-pick | A 股因子选股 |
+| wuhoo-stock-pick | 多市场因子选股 |
 
 ## 任务路由
 

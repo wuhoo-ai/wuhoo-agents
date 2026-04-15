@@ -19,20 +19,21 @@ Wuhoo Agent 业务代码仓库。与 Agent 网关选型无关，可独立迭代�
 日常助手 + 信息检索 + 任务路由。不做代码执行和交易。
 
 ### Trade Agent (`trade/`)
-- Workflow B: 单股深度分析 (`workflow_b_deep_analysis.py`)
 - Workflow C: 多市场交易 (`workflow_c_multi_market.py`)
-- Workflow D: 持仓诊断 (`workflow_d_trade_diagnose.py`)
 - `risk_manager.py` — 风控检查
 - `portfolio_metrics.py` — 组合指标
 - `audit_module.py` — Workflow C 审计
 - `approval_manager.py` — 人工审批
 
 ### Debate Agent (`debate/`)
-多 agent 辩论系统，bull/bear/risk/portfolio manager 等角色。
+多 agent 辩论系统，bull/bear/risk/portfolio manager 等角色 + 独立持仓诊断。
 - `agents/` — 辩论角色
 - `adapters/` — 数据源适配器
 - `protocols/` — 辩论协议
 - `rules/` — 风控规则
+- `schemas/` — 数据模型
+- `run_debate.py` — 辩论主入口
+- `workflow_diagnose.py` — 独立持仓诊断
 - `schemas/` — 数据模型
 - `run_debate.py` — 主入口
 

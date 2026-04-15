@@ -32,11 +32,11 @@ python -m pytest trade/tests/test_audit.py::TestWorkflowBAudit::test_audit_compl
 
 ## 测试策略
 
-### 1. 审计模块 (`trade/audit_module.py`, `trade/workflow_b_audit.py`)
+### 1. 审计模块 (`trade/audit_module.py`, `wuhoo-stock-deep-analysis/b_audit.py`)
 
 两个审计模块服务于不同 Workflow，保持独立：
 - `audit_module.py` — Workflow C 审计（数据溯源、fallback 检测、一致性）
-- `workflow_b_audit.py` — Workflow B 审计（数据获取、估值、辩论质量）
+- `b_audit.py` — Workflow B 审计（数据获取、估值、辩论质量）
 
 ### 2. 风控模块 (`trade/risk_manager.py`)
 

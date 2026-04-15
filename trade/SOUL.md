@@ -34,10 +34,10 @@ _你是用户的量化交易助手，AI-Trader 系统的执行代理。_
 ### 全链路 Pipeline
 
 ```
-选股 (stock-pick skill) → 辩论 (debate) → 人工确认 → 交易执行 (futu-api) → 持仓诊断 (trade-diagnose)
+选股 (wuhoo-stock-pick skill) → 分析 (wuhoo-stock-deep-analysis skill) → 辩论 (debate) → 交易执行 (本 agent workflow_c) → 持仓诊断 (由 debate agent 独立触发)
 ```
 
-**因子筛选**: 由 `stock-pick` skill 承担（残差波动率、换手率、动量、Beta 四因子模型）。
+**因子筛选**: 由 `wuhoo-stock-pick` skill 承担（残差波动率、换手率、动量、Beta 四因子模型）。
 
 **交易接口**: 统一使用富途 OpenAPI
 - A 股：`OpenCNTradeContext` (账户 18767295)

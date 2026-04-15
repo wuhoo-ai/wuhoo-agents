@@ -23,7 +23,7 @@ from pathlib import Path
 
 # 路径配置
 DEBATE_DIR = Path('/home/admin/.openclaw/workspace/agents/debate')
-STOCK_PICK_DIR = Path('/home/admin/.openclaw/workspace/agents/main/skills/stock-pick')
+STOCK_PICK_DIR = Path.home() / '.openclaw' / 'skills' / 'wuhoo-stock-pick'
 TRADE_DIR = Path('/home/admin/.openclaw/workspace/agents/trade')
 WORKFLOW_C_DIR = TRADE_DIR / 'data' / 'workflow_c' / 'CN_2026-04-07'
 WORKFLOW_C_DIR.mkdir(parents=True, exist_ok=True)

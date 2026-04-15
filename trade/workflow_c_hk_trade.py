@@ -36,10 +36,10 @@ os.environ['FUTU_MARKET'] = 'HK'
 os.environ['FUTU_ENV'] = 'SIMULATE'
 
 # 路径常量
-STOCK_PICK_SCRIPT = Path.home() / '.openclaw' / 'workspace' / 'agents' / 'main' / 'skills' / 'stock-pick' / 'stock_pick.py'
-STOCK_PICK_VENV = Path.home() / '.openclaw' / 'workspace' / 'agents' / 'main' / 'skills' / 'stock-pick' / 'venv' / 'bin' / 'activate'
+STOCK_PICK_SCRIPT = Path.home() / '.openclaw' / 'skills' / 'wuhoo-stock-pick' / 'stock_pick.py'
+STOCK_PICK_VENV = Path.home() / '.openclaw' / 'skills' / 'wuhoo-stock-pick' / 'venv' / 'bin' / 'activate'
 DEBATE_PATH = SCRIPT_DIR.parent / 'debate'
-FACTORS_DIR = Path.home() / '.openclaw' / 'workspace' / 'agents' / 'main' / 'data' / 'stock-pick' / 'factors'
+FACTORS_DIR = Path.home() / '.openclaw' / 'data' / 'stock-pick' / 'factors'
 
 
 class WorkflowCHandler:

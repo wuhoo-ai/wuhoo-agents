@@ -67,22 +67,22 @@ MARKET_CONFIG = {
         'name': 'A 股 (中证 1000)',
         'gateway': 'Futu OpenAPI',
         'acc_id': 18767295,  # A 股模拟账户
-        'venv': Path.home() / '.openclaw' / 'workspace' / 'agents' / 'main' / 'skills' / 'stock-pick' / 'venv' / 'bin' / 'activate',
-        'stock_pick_script': Path.home() / '.openclaw' / 'workspace' / 'agents' / 'main' / 'skills' / 'stock-pick' / 'stock_pick.py',
+        'venv': Path.home() / '.openclaw' / 'skills' / 'wuhoo-stock-pick' / 'venv' / 'bin' / 'activate',
+        'stock_pick_script': Path.home() / '.openclaw' / 'skills' / 'wuhoo-stock-pick' / 'stock_pick.py',
     },
     'hk': {
         'name': '港股 (Top 500)',
         'gateway': 'Futu OpenAPI',
         'acc_id': 18767294,  # 港股模拟账户
-        'venv': Path.home() / '.openclaw' / 'workspace' / 'agents' / 'main' / 'skills' / 'stock-pick' / 'venv' / 'bin' / 'activate',
-        'stock_pick_script': Path.home() / '.openclaw' / 'workspace' / 'agents' / 'main' / 'skills' / 'stock-pick' / 'stock_pick.py',
+        'venv': Path.home() / '.openclaw' / 'skills' / 'wuhoo-stock-pick' / 'venv' / 'bin' / 'activate',
+        'stock_pick_script': Path.home() / '.openclaw' / 'skills' / 'wuhoo-stock-pick' / 'stock_pick.py',
     },
     'us': {
         'name': '美股 (Top 500)',
         'gateway': 'Futu OpenAPI',
         'acc_id': 18767299,  # 美股模拟账户
-        'venv': Path.home() / '.openclaw' / 'workspace' / 'agents' / 'main' / 'skills' / 'stock-pick' / 'venv' / 'bin' / 'activate',
-        'stock_pick_script': Path.home() / '.openclaw' / 'workspace' / 'agents' / 'main' / 'skills' / 'stock-pick' / 'stock_pick.py',
+        'venv': Path.home() / '.openclaw' / 'skills' / 'wuhoo-stock-pick' / 'venv' / 'bin' / 'activate',
+        'stock_pick_script': Path.home() / '.openclaw' / 'skills' / 'wuhoo-stock-pick' / 'stock_pick.py',
     },
 }
 
@@ -149,7 +149,7 @@ class WorkflowCHandler:
                 f.write(output)
 
             # 尝试加载选股结果
-            factors_dir = Path.home() / '.openclaw' / 'workspace' / 'agents' / 'main' / 'data' / 'stock-pick' / 'factors'
+            factors_dir = Path.home() / '.openclaw' / 'data' / 'stock-pick' / 'factors'
             result_file = factors_dir / f"result_{self.market.lower()}_{self.date.replace('-', '')}.csv"
 
             selected_stocks = []
@@ -840,7 +840,7 @@ class WorkflowCHandler:
 
             # 本地数据
             try:
-                daily_data_file = Path.home() / '.openclaw' / 'workspace' / 'agents' / 'main' / 'data' / 'stock-pick' / 'daily_data' / '2026' / '202603.csv'
+                daily_data_file = Path.home() / '.openclaw' / 'data' / 'stock-pick' / 'daily_data' / '2026' / '202603.csv'
                 if daily_data_file.exists():
                     df = pd.read_csv(daily_data_file)
                     ts_code = f"{full_code.split('.')[1]}.{full_code.split('.')[0]}"

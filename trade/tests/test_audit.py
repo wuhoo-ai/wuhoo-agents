@@ -7,7 +7,10 @@ from pathlib import Path
 TRADE_DIR = Path(__file__).parent.parent
 sys.path.insert(0, str(TRADE_DIR))
 
-from workflow_b_audit import WorkflowBAudit, build_audit_context
+SKILL_DIR = Path.home() / '.openclaw' / 'skills' / 'wuhoo-stock-deep-analysis'
+sys.path.insert(0, str(SKILL_DIR))
+
+from b_audit import WorkflowBAudit, build_audit_context
 
 
 class TestWorkflowBAudit:

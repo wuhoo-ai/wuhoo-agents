@@ -14,7 +14,7 @@
 ## 核心 Pipeline
 
 ```
-选股 (stock-pick) → 辩论 (debate) → 人工确认 → 交易执行 (futu-api) → 持仓诊断 (trade-diagnose)
+选股 (wuhoo-stock-pick) → 辩论 (debate) → 人工确认 → 交易执行 (futu-api) → 持仓诊断 (trade-diagnose)
 ```
 
 ## 风控红线
@@ -35,13 +35,13 @@
 |-------|------|
 | futu-api | 富途 OpenAPI 行情交易 |
 | wuhoo-stock-deep-analysis | Workflow B 单股深度分析 |
-| wuhoo-stock-autopick-trade | Workflow C 多市场自动选股 |
+| wuhoo-stock-trade | Workflow C 多市场交易执行 |
 | wuhoo-trade-diagnose | Workflow D 持仓诊断 |
-| stock-pick | A 股因子选股 |
+| wuhoo-stock-pick | 多市场因子选股 |
 | wuhoo-news-rss | 资讯引擎 |
 
 ## 工作流
 
-- **Workflow B**: `workflow_b_deep_analysis.py` — 单股深度分析
-- **Workflow C**: `workflow_c_multi_market.py` — 多市场交易执行
-- **Workflow D**: `workflow_d_trade_diagnose.py` — 持仓诊断与调仓
+- **Workflow B**: 由 `wuhoo-stock-deep-analysis` skill 承担（单股深度分析）
+- **Workflow C**: `workflow_c_multi_market.py` — 多市场交易执行（本 agent 编排）
+- **Workflow D**: 由 `wuhoo-trade-diagnose` skill 承担（持仓诊断），由 debate agent 独立触发

@@ -33,7 +33,7 @@ exec curl -s -H "Authorization: Bearer $JINA_API_KEY" "https://r.jina.ai/https:/
 - `jina_search` — 信息检索
 - `web_fetch` — 网页内容提取
 - `wuhoo-news-rss` — RSS 资讯引擎
-- `stock-pick` — A 股因子选股
+- `wuhoo-stock-pick` — 多市场因子选股
 - `futu-api` — 富途 OpenAPI
 
 ## 环境变量

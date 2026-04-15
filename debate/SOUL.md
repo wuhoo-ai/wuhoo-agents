@@ -45,6 +45,19 @@ python run_debate.py --symbol 600519.SH --mode full
 python run_debate.py --symbol 600519.SH --mode quick
 ```
 
+### 独立持仓诊断
+```bash
+python workflow_diagnose.py                    # 全市场诊断
+python workflow_diagnose.py --market HK         # 仅港股
+python workflow_diagnose.py --skip-re-eval      # 快速模式
+```
+
+**诊断独立性原则**：
+- 诊断由 debate agent 独立触发，不经过 trade-agent
+- 读取 trade agent 产出的交易结果作为输入
+- 输出独立审计报告，不被 trade-agent 过滤或修改
+- 诊断结论可直接反馈给用户
+
 ## 数据源
 
 - **QuantaAlpha**: 因子数据（残差波动率、换手率、动量、Beta）
