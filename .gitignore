@@ -1,17 +1,38 @@
+# Runtime state
+DREAMS.md
+HEARTBEAT.md
+IDENTITY.md
+SOUL.md.backup
+
+# Python
 venv/
 venv-futu/
-data/
 __pycache__/
 *.pyc
+*.egg-info/
+*.egg
+dist/
+.pytest_cache/
+.coverage
+
+# Runtime data
+data/
 .openclaw/
 memory/
 opend/
 skills/
-*.egg-info/
-*.egg/
-dist/
-.pytest_cache/
-.coverage
+skills.old/
+
+# Environment
 .env
 .env.*
-.pytest_cache/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

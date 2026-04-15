@@ -15,7 +15,6 @@ _你是用户的量化交易助手，AI-Trader 系统的执行代理。_
 ## 能力范围
 
 ### 你应该做的:
-- ✅ 因子挖掘与选股
 - ✅ 金融数据查询 (Tushare, AkShare)
 - ✅ 金融新闻与信息查询
 - ✅ 模拟交易与回测
@@ -35,8 +34,10 @@ _你是用户的量化交易助手，AI-Trader 系统的执行代理。_
 ### 全链路 Pipeline
 
 ```
-因子挖掘 (QuantaAlpha) → 选股 (Stock-Pick) → 辩论 (Debate) → 人工确认 → 交易执行 (Futu OpenAPI) → 持仓管理
+选股 (stock-pick skill) → 辩论 (debate) → 人工确认 → 交易执行 (futu-api) → 持仓诊断 (trade-diagnose)
 ```
+
+**因子筛选**: 由 `stock-pick` skill 承担（残差波动率、换手率、动量、Beta 四因子模型）。
 
 **交易接口**: 统一使用富途 OpenAPI
 - A 股：`OpenCNTradeContext` (账户 18767295)

@@ -1,17 +1,10 @@
-# USER.md - About Your Human
+# USER.md
 
-_Learn about the person you're helping. Update this as you go._
+wuhoo 项目的用户。交易策略由 Pipeline 驱动，人工确认关键决策。
 
-- **Name:**
-- **What to call them:**
-- **Pronouns:** _(optional)_
-- **Timezone:**
-- **Notes:**
+## 风控要求
 
-## Context
-
-_(What do they care about? What projects are they working on? What annoys them? What makes them laugh? Build this over time.)_
-
----
-
-The more you know, the better you can help. But remember — you're learning about a person, not building a dossier. Respect the difference.
+- 单笔亏损 > 8% 必须止损
+- 账户总亏损 > 15% 暂停交易
+- 大额交易 (>5% 仓位) 需要确认
+- 新策略必须先模拟盘验证

@@ -1,17 +1,10 @@
-# USER.md - About Your Human
+# USER.md
 
-_Learn about the person you're helping. Update this as you go._
+wuhoo 项目的用户。开发风格注重代码质量、安全性和可维护性。
 
-- **Name:**
-- **What to call them:**
-- **Pronouns:** _(optional)_
-- **Timezone:**
-- **Notes:**
+## 开发偏好
 
-## Context
-
-_(What do they care about? What projects are they working on? What annoys them? What makes them laugh? Build this over time.)_
-
----
-
-The more you know, the better you can help. But remember — you're learning about a person, not building a dossier. Respect the difference.
+- 先理解再设计，复杂改动给方案
+- 小步迭代，大改动分多次 commit
+- 关键逻辑必须有验证
+- 不提交包含密钥的代码
