@@ -1,0 +1,17 @@
+venv/
+venv-futu/
+data/
+__pycache__/
+*.pyc
+.openclaw/
+memory/
+opend/
+skills/
+*.egg-info/
+*.egg/
+dist/
+.pytest_cache/
+.coverage
+.env
+.env.*
+.pytest_cache/
