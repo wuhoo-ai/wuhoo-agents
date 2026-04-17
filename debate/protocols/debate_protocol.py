@@ -92,6 +92,13 @@ class DebateProtocol:
         self.data_dir = Path(data_dir)
         self.data_dir.mkdir(parents=True, exist_ok=True)
         self.current_debate = None
+
+    @property
+    def state(self) -> str:
+        """当前辩论状态"""
+        if self.current_debate is None:
+            return "idle"
+        return self.current_debate.status  # "ongoing" or "completed"
     
     def start_debate(self, symbol):
         """开始新的辩论"""

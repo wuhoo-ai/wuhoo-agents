@@ -575,7 +575,7 @@ class WorkflowAudit:
 
 if __name__ == "__main__":
     # 测试
-    audit = WorkflowAudit(date="2026-04-07", market="CN")
+    audit = WorkflowAudit(date=datetime.now().strftime('%Y-%m-%d'), market="CN")
     audit.global_alerts.append(Alert(
         level=AlertLevel.INFO.value,
         dimension="DATA_PROVENANCE",

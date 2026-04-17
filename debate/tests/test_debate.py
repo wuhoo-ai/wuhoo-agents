@@ -42,7 +42,7 @@ class TestDebateAgents:
             protocol = DebateProtocol(data_dir=tmpdir)
             assert protocol is not None
             protocol.start_debate("TEST.ST")
-            assert protocol.state == "in_progress"
+            assert protocol.state == "ongoing"
 
 
 class TestDataAggregator:

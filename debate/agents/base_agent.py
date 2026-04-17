@@ -51,7 +51,8 @@ class BaseAgent(ABC):
         self.api_key = api_key or os.environ.get("CODING_PLAN_KEY") or os.environ.get("BAILIAN_API_KEY")
 
         if not self.api_key:
-            raise ValueError("API key not provided and CODING_PLAN_KEY/BAILIAN_API_KEY not set in environment")
+            # API key 检查延迟到 _call_llm 时（允许无 key 初始化用于测试）
+            pass
         
         # 加载 Prompt 模板
         self.prompt_template = self._load_prompt(prompt_path)
@@ -101,6 +102,9 @@ class BaseAgent(ABC):
 
         messages = [{"role": "user", "content": full_user_input}]
         
+        if not self.api_key:
+            raise ValueError("API key not set. Set CODING_PLAN_KEY or BAILIAN_API_KEY environment variable.")
+
         # 调用 API
         headers = {
             "x-api-key": self.api_key,
@@ -115,10 +119,10 @@ class BaseAgent(ABC):
             "max_tokens": max_tokens
         }
         
-        # 增加超时时间和重试机制
-        max_retries = 2
+        # 超时和重试机制
+        max_retries = 3
         last_error = None
-        
+
         response = None
         for attempt in range(max_retries + 1):
             try:
@@ -126,7 +130,7 @@ class BaseAgent(ABC):
                     f"{self.api_base}/v1/messages",
                     headers=headers,
                     json=payload,
-                    timeout=120  # 增加到 120 秒
+                    timeout=(10, 180)  # (connect, read) timeout
                 )
                 if response.status_code == 200:
                     break
