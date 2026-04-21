@@ -59,7 +59,11 @@ def calculate_sharpe_ratio(
 
     mean_return = sum(returns) / n
     variance = sum(w * (r - mean_return) ** 2 for r, w in zip(returns, weights))
-    std_dev = math.sqrt(variance) if variance > 0 else 0.001
+    std_dev = math.sqrt(variance)
+
+    # 所有收益率相同，无法计算风险调整收益
+    if std_dev < 1e-10:
+        return 0.0
 
     sharpe = (portfolio_return - risk_free_rate) / std_dev
     return sharpe

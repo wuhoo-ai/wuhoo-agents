@@ -76,6 +76,9 @@ class RiskManager:
         """
         获取当前持仓数据
 
+        优先使用注入的 OpenD 数据（通过 set_opend_data 方法），
+        降级使用本地 position.jsonl 文件。
+
         Returns:
             {
                 total_value: 总资产,
@@ -84,7 +87,11 @@ class RiskManager:
                 total_market_value: 持仓市值
             }
         """
-        # 尝试从文件加载持仓
+        # 优先使用 OpenD 注入数据
+        if hasattr(self, '_opend_data') and self._opend_data:
+            return self._opend_data
+
+        # 降级：从文件加载持仓
         positions = {}
         total_market_value = 0.0
         cash = 1000000.0  # 默认 100 万现金
@@ -116,6 +123,30 @@ class RiskManager:
             'cash': cash,
             'positions': positions,
             'total_market_value': total_market_value
+        }
+
+    def set_opend_data(self, portfolio_scan: Dict):
+        """
+        注入 OpenD 实时持仓数据，替代本地文件读取。
+
+        Args:
+            portfolio_scan: diagnose.py 中 Step 1 的输出
+        """
+        positions = {}
+        for pos in portfolio_scan.get('positions', []):
+            code = pos.get('code', '')
+            positions[code] = {
+                'qty': pos.get('qty', 0),
+                'cost_basis': pos.get('average_cost', 0),
+                'current_value': pos.get('market_val', 0),
+                'avg_price': pos.get('nominal_price', 0),
+            }
+
+        self._opend_data = {
+            'total_value': portfolio_scan.get('total_assets', 0),
+            'cash': sum(portfolio_scan.get('cash_by_market', {}).values()),
+            'positions': positions,
+            'total_market_value': portfolio_scan.get('total_market_value', 0),
         }
 
     def check(self, order: Dict, current_position: Dict = None) -> RiskCheckResult:

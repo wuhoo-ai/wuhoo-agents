@@ -189,6 +189,11 @@ class FundamentalAdapter:
                     data_quality = "real"
                     print(f"[Fundamental] ✅ {symbol} 数据来自 {source}")
                     break
+                elif data and data.get('error'):
+                    # 数据源返回了错误，不算有效数据，继续尝试下一个源
+                    print(f"[Fundamental] {source} 返回错误，继续尝试下一个源")
+                    data = None
+                    continue
             except Exception as e:
                 print(f"[Fundamental] ⚠️ {source} 失败：{e}")
                 continue
@@ -270,7 +275,7 @@ except Exception as e:
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE,
                 universal_newlines=True,
-                timeout=15,
+                timeout=30,
                 env=env
             )
 
@@ -363,7 +368,7 @@ except Exception as e:
 
             result = subprocess.run(
                 ['/usr/bin/python3.11', '-c', code],
-                capture_output=True, text=True, timeout=15,
+                capture_output=True, text=True, timeout=30,
                 env=env
             )
 
