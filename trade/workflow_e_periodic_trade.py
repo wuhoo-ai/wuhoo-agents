@@ -217,6 +217,43 @@ def get_opend_portfolio(market: str = 'CN', account_id: Optional[int] = None) ->
     return {'error': result.stderr.strip() or result.stdout.strip() or 'no output', 'positions': [], 'funds': {}}
 
 
+def _get_lot_sizes(codes: List[str]) -> Dict[str, int]:
+    """获取港股每手股数"""
+    lot_sizes = {}
+    try:
+        from futu import OpenQuoteContext, RET_OK
+        host = os.environ.get('FUTU_HOST', '127.0.0.1')
+        port = int(os.environ.get('FUTU_PORT', 11111))
+        ctx = OpenQuoteContext(host=host, port=port)
+        ret, data = ctx.get_market_snapshot(codes)
+        if ret == RET_OK and data is not None:
+            for _, row in data.iterrows():
+                code = row.get('code', '')
+                lot_size = row.get('lot_size', 100)
+                if code:
+                    lot_sizes[code] = int(lot_size) if lot_size else 100
+        ctx.close()
+    except Exception:
+        pass
+    return lot_sizes
+
+
+def _calc_buy_qty(target_amount: float, price: float, futu_code: str, market: str, lot_sizes: Dict[str, int]) -> int:
+    """计算买入数量，考虑各市场的每手股数"""
+    qty = int(target_amount / price)
+    if market == 'HK':
+        # 港股：按每手股数取整
+        lot_size = lot_sizes.get(futu_code, 100)
+        qty = (qty // lot_size) * lot_size
+    elif market == 'CN':
+        # A 股：100 股整数倍
+        qty = (qty // 100) * 100
+    elif market == 'US':
+        # 美股：1 股即可
+        pass
+    return qty
+
+
 def get_stock_prices(codes: List[str]) -> Dict[str, float]:
     """
     通过 Futu OpenAPI 获取股票实时价格
@@ -578,6 +615,12 @@ def run_workflow_e(pick_date: Optional[str] = None, trd_env: str = 'SIMULATE',
     else:
         print(f"  ⚠️  未能获取价格，使用估算值")
 
+    # 获取港股每手股数
+    hk_codes = [c for c in all_target_codes if c.startswith('HK.')]
+    lot_sizes = _get_lot_sizes(hk_codes) if hk_codes else {}
+    if lot_sizes:
+        print(f"  港股每手股数: {lot_sizes}")
+
     buy_orders = []
     for stock in top10:
         futu_code = stock['futu_code']
@@ -585,8 +628,7 @@ def run_workflow_e(pick_date: Optional[str] = None, trd_env: str = 'SIMULATE',
         # 使用实时价格计算数量
         price = live_prices.get(futu_code, 0)
         if price > 0:
-            qty = int(target_per_stock / price)
-            qty = (qty // 100) * 100  # A 股 100 股整数倍
+            qty = _calc_buy_qty(target_per_stock, price, futu_code, stock['market'], lot_sizes)
             if qty > 0:
                 print(f"  买入 {futu_code} {stock['name']} x{qty} @ {price:.3f} (目标金额 {target_per_stock:,.2f})")
                 buy_orders.append({
